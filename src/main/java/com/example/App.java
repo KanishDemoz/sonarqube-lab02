@@ -12,7 +12,8 @@ public class App {
         Calculator calc = new Calculator();
 
         // Instead of System.out.println(...)
-        int result = calc.calculate(10, 5, "add-again");
+        int result = calc.calculate(10, 5, Calculator.Operation.ADD);
+        
         logger.info("Calculation result: {}", result);
         // or logger.debug(...) if it's only for development
 
