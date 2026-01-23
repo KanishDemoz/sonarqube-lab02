@@ -3,7 +3,7 @@ package main.java.com.example;
 public class Calculator {
 
     // EVEN WORSE: longer, more complex, duplicated logic
-    ppublic int calculate(int a, int b, String op) {
+    public int calculate(int a, int b, String op) {
     if(op.equals("add")) {
         return a + b;
     } else if(op.equals("add-again")) {
