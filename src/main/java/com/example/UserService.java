@@ -29,13 +29,20 @@ public class UserService {
         System.out.println("I am never called");
     }
 
-    public void deleteUser(String username) throws Exception {
-    Connection conn =
-        DriverManager.getConnection("jdbc:mysql://localhost/db",
-                "root", password);
-    Statement st = conn.createStatement();
+    public void deleteUser(String username) throws SQLException {
+
     String query =
         "DELETE FROM users WHERE name = '" + username + "'";
-    st.execute(query);
+
+    try (
+        Connection conn = DriverManager.getConnection(
+            "jdbc:mysql://localhost/db",
+            "root",
+            "password"
+        );
+        Statement st = conn.createStatement()
+    ) {
+        st.execute(query);
+    }
 }
 }
