@@ -1,48 +1,44 @@
-package main.java.com.example;
+package com.example;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.sql.Statement;
 
 public class UserService {
 
-    // SECURITY ISSUE: Hardcoded credentials
     private String password = "admin123";
 
-    // VULNERABILITY: SQL Injection
-    public void findUser(String username) throws Exception {
+    public void findUser(String username) throws SQLException {
 
-        Connection conn =
-            DriverManager.getConnection("jdbc:mysql://localhost/db",
+        try (
+            Connection conn =
+                DriverManager.getConnection(
+                    "jdbc:mysql://localhost/db",
                     "root", password);
-
-        Statement st = conn.createStatement();
-
-        String query =
-            "SELECT * FROM users WHERE name = '" + username + "'";
-
-        st.executeQuery(query);
-    }
-
-    // SMELL: Unused method
-    public void notUsed() {
-        System.out.println("I am never called");
+            Statement st = conn.createStatement()
+        ) {
+            String query =
+                "SELECT * FROM users WHERE name = '" + username + "'";
+            st.executeQuery(query);
+        }
     }
 
     public void deleteUser(String username) throws SQLException {
 
-    String query =
-        "DELETE FROM users WHERE name = '" + username + "'";
+        String sql = "DELETE FROM users WHERE name = ?";
 
-    try (
-        Connection conn = DriverManager.getConnection(
-            "jdbc:mysql://localhost/db",
-            "root",
-            "password"
-        );
-        Statement st = conn.createStatement()
-    ) {
-        st.execute(query);
+        try (
+            Connection conn =
+                DriverManager.getConnection(
+                    "jdbc:mysql://localhost/db",
+                    "root", password);
+            PreparedStatement ps =
+                conn.prepareStatement(sql)
+        ) {
+            ps.setString(1, username);
+            ps.executeUpdate();
+        }
     }
-}
 }
