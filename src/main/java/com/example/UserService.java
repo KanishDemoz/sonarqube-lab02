@@ -4,8 +4,11 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.logging.Logger;
 
 public class UserService {
+
+    private static final Logger LOGGER = Logger.getLogger(UserService.class.getName());
 
     // SECURITY ISSUE: Hardcoded credentials
     private String password = "admin123";
@@ -24,7 +27,7 @@ public class UserService {
 
     // SMELL: Unused method
     public void notUsed() {
-        System.out.println("I am never called");
+        LOGGER.info("I am never called");
     }
 
     public void deleteUser(String username) throws SQLException {
