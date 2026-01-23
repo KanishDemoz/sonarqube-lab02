@@ -1,4 +1,4 @@
-package main.java.com.example;
+package com.example;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -7,16 +7,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 /**
- * Custom unchecked exception to avoid "throws SQLException" pollution.
- * Wraps JDBC checked exceptions.
+ * Service for user-related database operations.
  */
-public class DatabaseAccessException extends RuntimeException {
-
-    public DatabaseAccessException(String message, Throwable cause) {
-        super(message, cause);
-    }
-}
-
 public class UserService {
 
     private static final String DB_URL_KEY  = "DB_URL";
@@ -25,16 +17,12 @@ public class UserService {
 
     private static final String DEFAULT_DB_URL  = "jdbc:mysql://localhost/db";
     private static final String DEFAULT_DB_USER = "root";
-    private static final String DEFAULT_DB_PASS = "admin123";   // ← fallback only – never use in prod!
+    private static final String DEFAULT_DB_PASS = "admin123";  // fallback – never use in prod!
 
     private final String dbUrl;
     private final String dbUser;
     private final String dbPassword;
 
-    /**
-     * Constructor reads credentials preferably from environment variables.
-     * Falls back to defaults (for local/dev only).
-     */
     public UserService() {
         this.dbUrl      = getEnvOrDefault(DB_URL_KEY,  DEFAULT_DB_URL);
         this.dbUser     = getEnvOrDefault(DB_USER_KEY, DEFAULT_DB_USER);
@@ -46,12 +34,6 @@ public class UserService {
         return (value != null && !value.trim().isEmpty()) ? value : defaultValue;
     }
 
-    /**
-     * Finds users matching the given username.
-     *
-     * @param username the username to search for (exact match)
-     * @throws DatabaseAccessException if a database error occurs
-     */
     public void findUser(String username) {
         if (username == null || username.trim().isEmpty()) {
             throw new IllegalArgumentException("Username cannot be null or empty");
@@ -63,12 +45,10 @@ public class UserService {
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, username);
-
             try (ResultSet rs = ps.executeQuery()) {
-                // In real code: process ResultSet → map to DTO/User objects
-                // For demo we just consume it
+                // In real app: map to objects / return list
                 while (rs.next()) {
-                    // e.g. String name = rs.getString("name");
+                    // process result
                 }
             }
 
@@ -77,13 +57,6 @@ public class UserService {
         }
     }
 
-    /**
-     * Deletes the user with the given username.
-     *
-     * @param username the username to delete (exact match)
-     * @return number of rows affected (usually 0 or 1)
-     * @throws DatabaseAccessException if a database error occurs
-     */
     public int deleteUser(String username) {
         if (username == null || username.trim().isEmpty()) {
             throw new IllegalArgumentException("Username cannot be null or empty");
