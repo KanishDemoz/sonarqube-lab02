@@ -41,5 +41,5 @@ jobs:
         run: |
           mvn sonar:sonar \
             -Dsonar.projectKey=madurangiavpn214126k_lab02 \
-            -Dsonar.organization=MadurangiAVPN214126K \
+            -Dsonar.organization=madurangiavpn214126k \
             -Dsonar.host.url=https://sonarcloud.io
