@@ -41,5 +41,5 @@ jobs:
         run: |
           mvn sonar:sonar \
             -Dsonar.projectKey=lathisanat214116f_lab2 \
-            -Dsonar.organization=YOUR_ORG_KEYlathisanat214116f \
+            -Dsonar.organization=lathisanat214116f \
             -Dsonar.host.url=https://sonarcloud.io
