@@ -41,5 +41,5 @@ jobs:
         run: |
           mvn sonar:sonar \
             -Dsonar.projectKey=warnakulasooriya-a-258898u_lab02 \
-            -Dsonar.organization=Warnakulasooriya A. 258898U \
+            -Dsonar.organization=warnakulasooriya-a-258898u \
             -Dsonar.host.url=https://sonarcloud.io
