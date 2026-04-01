@@ -40,5 +40,5 @@ jobs:
         run: |
           mvn sonar:sonar \
             -Dsonar.projectKey=wedasingheks258899a_lab02 \
-            -Dsonar.organization=WEDASINGHEKS258899A \
+            -Dsonar.organization=wedasingheks258899a \
             -Dsonar.host.url=https://sonarcloud.io
