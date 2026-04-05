@@ -3,34 +3,62 @@ package main.java.com.example;
 public class Calculator {
 
     // Code Smell: Long method + high complexity
-    public int calculate(int a, int b, String op) {
-
-        if(op.equals("add")) {
-            return a + b;
+   //EVENWORSE: longer,morecomplex,duplicatedlogic 
+   publicintcalculate(inta, intb,Stringop)
+   { 
+    if(op.equals("add"))
+    { 
+        returna+b;
+         }
+         elseif(op.equals("add-again"))
+         { 
+            returna+b;
+            //DUPLICATION
+         }
+         elseif(op.equals("sub"))
+         { 
+            returna-b; 
+            
+        }elseif(op.equals("sub-again"))
+        { returna-b;
+        //DUPLICATION 
         }
-        if(op.equals("sub")) {
-            return a - b;
+        elseif(op.equals("mul"))
+        { 
+            returna*b; 
         }
-        if(op.equals("mul")) {
-            return a * b;
+        elseif(op.equals("div"))
+        { 
+            if(b==0){ return0; 
         }
-        if(op.equals("div")) {
-            if(b == 0) {
-                return 0;
+        else
+        { 
+            returna/b; 
+            } 
             }
-            return a / b;
-        }
-        if(op.equals("mod")) {
-            return a % b;
-        }
+            elseif(op.equals("mod"))
+            { 
+                returna%b; 
+                }
+                elseif(op.equals("pow"))
+                { 
+                    intresult=1; for(inti=0; i<b; i++)
+                    { 
+                        result=result*a;
+                     }
+                      returnresult; 
+                      }
+                      else
+                      { 
+                        return0; 
+                        } 
+                        }
 
-        return 0;
-    }
-
-    // Code Duplication (students must remove)
-    public int addNumbers(int x, int y) {
-        return x + y;
-    }
+    // INTENTIONAL DUPLICATION 
+    public int addAgain(int a, int b) 
+    { 
+        return a + b;
+         }
 
     public int sumValues(int a, int b) {
         return a + b;
